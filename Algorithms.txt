@@ -1,0 +1,45 @@
+// a string of numbers and/or characters to identify user
+var userID
+
+// the amount of money that the user wants to save
+var targetAmount
+
+// the deadline that the user wants to save enough money by
+var targetDate
+
+//the amount of money that the user wants to save and the deadline the user wants to save it by
+var savingsGoal
+
+// the amount of money the user saved so far
+var amountSaved 
+
+// function to set and return savings goal based on targetAmount and targetDate
+function savingsGoal(targetAmount, targetDate)
+savingsGoal = targetAmount + targetDate
+return savingsGoal
+end function
+
+// return progress on savings goal based on percent of target amount that has been saved
+function savingsProgress(amountSaved, targetAmount)
+return amountSaved/targetAmount * 100
+end function
+
+// return whether savings goal has been met or not in the form of true/false
+function savingsGoalStatus(amountSaved, targetAmount)
+if amountSaved == targetAmount
+    return true
+else
+    return false
+end function
+
+//Notify 
+function savingsGoalNotification
+if deadline and amountSaved == targetAmount:
+    send message to user that the savings goal has been reached
+    
+else if deadline and !amountSaved
+    send message to user that the savings goal has not been reached
+
+else
+    send message to user that the savings goal has not been reached but the user still has time
+end function
